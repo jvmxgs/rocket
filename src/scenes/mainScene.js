@@ -19,27 +19,27 @@ export default class MainScene extends Phaser.Scene {
 
     this.rocket = new Rocket(this, config.width / 2, config.height - 200)
 
-    this.camera = new Camera(this, config.width, config.height, this.rocket.sprite)
+    this.camera = new Camera(this, this.rocket.sprite)
 
     this.panelfinal = new Panelfinal(this, config.width / 2, config.height / 2 - 1500)
 
     this.coins = new Coins(this)
 
-    this.tick = 0
+    this.coinSpawnElapsed = 0
+    this.coinSpawnInterval = 41 * (1000 / 60)
 
     defineCollisions(this)
   }
 
-  update () {
-    this.tick++
-    if (this.tick > 40) {
+  update (time, delta) {
+    this.coinSpawnElapsed += delta
+    if (this.coinSpawnElapsed >= this.coinSpawnInterval) {
       this.coins.addCoin(this, Phaser.Math.Between(150, 600), this.rocket.sprite.body.position.y - 1000)
-      this.tick = 0
-      console.log(this.coins.children.entries.length)
+      this.coinSpawnElapsed %= this.coinSpawnInterval
     }
 
-    this.camera.update()
+    this.camera.update(delta)
 
-    this.rocket.update(this)
+    this.rocket.update(delta)
   }
 }

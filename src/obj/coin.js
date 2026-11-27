@@ -16,6 +16,9 @@ export default class Coin extends Phaser.Physics.Matter.Sprite {
   }
 
   dissapear (x, y) {
+    if (this.isCollecting) return
+    this.isCollecting = true
+
     this.body.destroy()
     this.setScrollFactor(0)
       .setPosition(this.body.position.x, 900)

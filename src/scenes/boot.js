@@ -10,17 +10,16 @@ export default class Boot extends Phaser.Scene {
     progressBox.fillStyle(0x222222, 0.8)
     progressBox.fillRect(10, 200, 220, 50)
 
-    this.load.on('progress', function (value) {
+    const updateProgress = value => {
       progressBar.clear()
       progressBar.fillStyle(0xffffff, 1)
       progressBar.fillRect(20, 210, 200 * value, 30)
-    })
+    }
 
-    this.load.on('fileprogress', function (file) {
+    this.load.on('progress', updateProgress)
 
-    })
-
-    this.load.on('complete', () => {
+    this.load.once('complete', () => {
+      this.load.off('progress', updateProgress)
       progressBar.destroy()
       progressBox.destroy()
       this.scene.start('menuScene')

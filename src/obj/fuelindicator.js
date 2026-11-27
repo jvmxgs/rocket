@@ -1,5 +1,8 @@
 export default class FuelIndicator {
   constructor (scene) {
+    this.registryEvents = scene.registry.events
+    this.onFuelChanged = this.updateLevelFuel.bind(this)
+
     this.fuel = scene.add.image(53, 0, 'fuel')
     this.fuelindicator = scene.add.image(10, 10, 'fuelindicator')
 
@@ -10,9 +13,12 @@ export default class FuelIndicator {
     this.fuel.setScrollFactor(0)
     this.fuelindicator.setScrollFactor(0)
 
-    scene.registry.events.on('changeFuelPercentaje', (fuelPercentage) => {
-      this.updateLevelFuel(fuelPercentage)
-    })
+    this.registryEvents.on('changeFuelPercentaje', this.onFuelChanged)
+    scene.events.once('shutdown', this.destroy, this)
+  }
+
+  destroy () {
+    this.registryEvents.off('changeFuelPercentaje', this.onFuelChanged)
   }
 
   updateLevelFuel (fuelPercentage) {

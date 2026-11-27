@@ -20,7 +20,7 @@ export default {
         top: false,
         bottom: false
       },
-      debug: true
+      debug: false
     }
   }
 }

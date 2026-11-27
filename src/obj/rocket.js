@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import Controls from '../obj/controls.js'
+import { consumeFuel } from '../util/fuel.js'
 
 export default class Rocket {
   constructor (scene, x, y) {
@@ -10,6 +11,7 @@ export default class Rocket {
     this.moveAngle = 0
     this.maxFuel = 1000
     this.fuel = 1000
+    this.fuelBurnRate = 60
 
     scene.data.set('fuelPercentage', 100)
 
@@ -30,7 +32,7 @@ export default class Rocket {
     this.sprite.centerOfMass.y = 0.1
 
     this.tailfire
-      .setExistingBody(this.sprite.body.parts[1])
+      .setExistingBody(this.sprite.body.parts[1], false)
       .setFixedRotation()
       .setDepth(2)
       .setPosition(this.sprite.body.parts[1].position.x, this.sprite.body.parts[1].position.y)
@@ -42,10 +44,11 @@ export default class Rocket {
     this.controls = new Controls(scene)
   }
 
-  turnOnEngine () {
+  turnOnEngine (delta) {
     if (this.thereAreFuel()) {
       this.isFlying = true
-      this.decreaseFuel()
+      this.sprite.setVelocityY(-this.velocity)
+      this.decreaseFuel(delta)
     } else {
       this.isFlying = false
       this.scene.cameras.main.stopFollow()
@@ -64,31 +67,35 @@ export default class Rocket {
     }
   }
 
-  updateAngle () {
+  updateAngle (delta) {
+    const frameScale = delta / (1000 / 60)
+
     if (this.moveAngle !== 0) {
       if (this.moveAngle > 0) {
-        this.sprite.angle += 1
-        this.moveAngle -= 1
+        const turn = Math.min(this.moveAngle, frameScale)
+        this.sprite.angle += turn
+        this.moveAngle -= turn
         this.sprite.applyForce({ x: (this.moveAngle * 0.0005), y: 0 })
       } else {
-        this.sprite.angle -= 1
-        this.moveAngle += 1
+        const turn = Math.min(-this.moveAngle, frameScale)
+        this.sprite.angle -= turn
+        this.moveAngle += turn
         this.sprite.applyForce({ x: (this.moveAngle * 0.0005), y: 0 })
       }
     } else {
       if (this.sprite.angle > 2) {
-        this.sprite.angle -= 0.8
+        this.sprite.angle = Math.max(0, this.sprite.angle - (0.8 * frameScale))
       } else if (this.sprite.angle < -2) {
-        this.sprite.angle += 0.8
+        this.sprite.angle = Math.min(0, this.sprite.angle + (0.8 * frameScale))
       } else {
         this.sprite.angle = 0
       }
     }
   }
 
-  update () {
+  update (delta) {
     if (this.isFlying) {
-      this.turnOnEngine()
+      this.turnOnEngine(delta)
       if (this.controls.keyLeft() || (this.controls.touchedDown() && this.controls.firstHalf)) {
         this.moveToSide(-20)
         this.sprite.anims.play('rollingleft')
@@ -98,7 +105,7 @@ export default class Rocket {
         this.moveToSide(20)
         this.sprite.anims.play('rollingright')
       }
-      this.updateAngle()
+      this.updateAngle(delta)
     }
   }
 
@@ -110,8 +117,8 @@ export default class Rocket {
     }
   }
 
-  decreaseFuel () {
-    this.fuel--
+  decreaseFuel (delta) {
+    this.fuel = consumeFuel(this.fuel, delta, this.fuelBurnRate)
     const fuelPercentage = Math.floor((this.fuel / this.maxFuel) * 100)
     this.scene.registry.events.emit('changeFuelPercentaje', fuelPercentage)
   }

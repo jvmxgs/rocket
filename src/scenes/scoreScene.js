@@ -22,13 +22,17 @@ export default class ScoreScene extends Phaser.Scene {
       color: 'white'
     })
 
-    this.registry.events.on('coinCollected', () => {
-      this.updateCoinCounter()
-    })
+    this.onCoinCollected = this.updateCoinCounter.bind(this)
+    this.registry.events.on('coinCollected', this.onCoinCollected)
+    this.events.once('shutdown', this.shutdown, this)
   }
 
   updateCoinCounter () {
     this.data.values.coins++
     this.coinCounter.setText(this.data.values.coins)
+  }
+
+  shutdown () {
+    this.registry.events.off('coinCollected', this.onCoinCollected)
   }
 }
