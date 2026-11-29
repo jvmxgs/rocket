@@ -19,9 +19,11 @@ export default class Coin extends Phaser.Physics.Matter.Sprite {
     if (this.isCollecting) return
     this.isCollecting = true
 
-    this.body.destroy()
+    const coinX = this.body.position.x
     this.setScrollFactor(0)
-      .setPosition(this.body.position.x, 900)
+      .setPosition(coinX, 900)
+    this.body.destroy()
+    this.scene.registry.events.emit('coinCollected')
 
     this.scene.tweens.add({
       targets: this,
@@ -30,7 +32,6 @@ export default class Coin extends Phaser.Physics.Matter.Sprite {
       x: GameScreen.getRelativePositionX(95),
       y: GameScreen.getRelativePositionY(2),
       onComplete: () => {
-        this.scene.registry.events.emit('coinCollected')
         this.destroy()
       }
     })

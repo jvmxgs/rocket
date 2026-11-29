@@ -22,6 +22,8 @@ This roadmap is incremental. Each phase should be reviewed before starting the n
 
 ## Phase 2 — Expedition results and temporary flight state
 
+**Status (2026-11-27):** Result data and presentation are implemented and verified in a full portrait browser flight; all five automated tests pass. No persistent player state or replay/menu return flow was added. Temporary state is initialized when the flight scene is created.
+
 **Goal:** make a flight resolve into a clear, reviewable expedition outcome.
 
 **Acceptance criteria:**

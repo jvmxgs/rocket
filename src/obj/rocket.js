@@ -57,7 +57,6 @@ export default class Rocket {
       this.sprite.applyForce({ x: 0, y: -0.9 })
       this.sprite.setAngularVelocity(Phaser.Math.Between(-10, 10) / 100).setIgnoreGravity(false)
       this.sprite.collideWorldBounds = false
-      this.scene.panelfinal.show()
     }
   }
 

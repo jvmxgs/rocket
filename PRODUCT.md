@@ -18,7 +18,7 @@ The existing visual identity and assets should be preserved where possible.
 
 ## Current prototype
 
-The repository contains a portrait-oriented Phaser prototype with a menu, a rocket scene, a fuel indicator, and collectible coins. A session coin counter is shown in the score scene. The current code does not persist collected coins or provide an economy, upgrades, repairs, a base, or player progression.
+The repository contains a portrait-oriented Phaser prototype with a menu, a rocket scene, a fuel indicator, and collectible coins. A session coin counter is shown during flight. Phase 2 adds a temporary expedition result with flight time, maximum ascent, collected coins, and the existing fuel-exhaustion reason. The current code does not persist collected coins or provide an economy, upgrades, repairs, a base, or player progression.
 
 The current implementation is incomplete in places; consult `ARCHITECTURE.md` for audited technical findings. Prototype behavior should not be mistaken for final game rules.
 

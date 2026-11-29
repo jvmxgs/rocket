@@ -57,16 +57,24 @@ The following corrections were made during Phase 1 stabilization on 2026-11-27. 
 - `src/game.js`: gameplay scenes are registered once in the game configuration. `src/scenes/menuScene.js` now starts the registered scenes without dynamically adding duplicate scene keys.
 - `src/scenes/scoreScene.js` and `src/obj/fuelindicator.js`: registry event listeners are removed when their scene shuts down.
 - `src/scenes/boot.js`: the loading completion callback is one-shot and removes its progress listener.
-- Game state, user interface, and Phaser events are coupled. There is no domain model or save/load layer.
+- Some game state and UI still communicate through Phaser events. Expedition results now have a small Phaser-independent domain calculation; player economy and save/load layers do not exist yet.
+
+## Phase 2 expedition results
+
+- `src/scenes/mainScene.js` owns temporary state for the current flight: start time and position, highest ascent, collected coin count, and the final result.
+- `src/domain/expedition/result.js` converts explicit measurements into a plain result object without importing Phaser.
+- Coin collection is counted on collision, before its HUD animation completes, so the expedition result and in-flight counter use the same count.
+- At fuel exhaustion, the scene captures a `fuel_depleted` result, pauses the Matter world, removes remaining coin bodies/tweens from play without re-destroying sprites whose bodies were already removed, and presents the result on the existing final-panel artwork.
+- The result is session-only. It is not saved or converted into a player balance.
 
 ### Remaining known issues
 
-- Flight still ends by exhausting the existing fuel supply and showing the existing panel. There is no result/replay/menu return flow.
+- Flight still ends by exhausting the existing fuel supply. There is no replay/menu return flow.
 - No obstacle spawning or obstacle collision behavior is implemented, and the existing tilemap helper is not connected.
-- The coin count remains session-only; persistence, economy, upgrades, repairs, and progression are not implemented.
+- The result and coin count remain session-only; persistence, economy, upgrades, repairs, and progression are not implemented.
 - Input is still the existing keyboard/pointer implementation. Controller support, safe-area layout, and broader device/resolution verification remain future platform work.
 - HUD layout uses fixed logical coordinates. The production build reports an unresolved CSS URL and a large main bundle; these did not prevent the observed local browser session but remain build cleanup opportunities.
-- The repository has no automated test runner. Lint and build checks do not cover all Matter collision ordering, frame-rate comparisons, or target-device behavior.
+- Automated tests cover the pure fuel/result calculations and collision handler with mocks. They do not cover all Matter behavior in a real scene, keyboard steering, frame-rate comparisons, or target-device behavior.
 
 ### Platform and layout
 

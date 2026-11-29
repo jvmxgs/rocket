@@ -10,6 +10,10 @@ The current game uses Phaser Matter physics and scene events, so a successful bu
 
 On 2026-11-27, `npm test` passed all three tests, `npm run lint` passed, and `npm run build -- --outDir /tmp/rocket-phase1-dist` passed. The built-in tests cover collision pair order, multi-pair processing, duplicate collection protection, listener cleanup, and equivalent fuel consumption over equal elapsed time at 30 and 120 updates per second. A headless Chrome smoke check at 720×1280 entered the flight scene through touch input, displayed the rocket, fuel HUD, and spawned coins, and showed no runtime exceptions or console warnings after the Matter body registration correction. A later live flight showed the fuel-exhaustion panel and a nonzero coin counter, exercising natural collection. This was a local browser smoke check, not verification on a physical mobile device or comprehensive keyboard/frame-rate gameplay testing.
 
+## Phase 2 verification record
+
+On 2026-11-27, all five tests, lint, and the production build passed. Full headless Chrome flights at 720×1280 reached fuel exhaustion and displayed the result panel with duration, maximum ascent, collected coins, and termination reason. After moving a collected coin before removing its Matter body and changing end-of-flight cleanup to avoid re-destroying removed bodies, another full flight showed no runtime exceptions and no leftover coins over the panel. The result count matched the HUD. This does not verify physical mobile devices or desktop keyboard input.
+
 ## Testing principles
 
 - Test deterministic domain rules independently of Phaser scenes and game objects.

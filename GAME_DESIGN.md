@@ -23,6 +23,10 @@
 
 These are code-level elements, not confirmation that the flight or progression is complete. Phase 1 stabilization now applies upward movement while fuel remains, drains fuel by elapsed time, and handles coin collision pairs in either body order. The coin count is still session-only and is not saved. See `ARCHITECTURE.md` for the implementation status and remaining limitations.
 
+## Approved Phase 2 expedition result
+
+The result view reports flight duration, maximum ascent, coins collected during that flight, and the reason the flight ended. The current flight ends when fuel is depleted. This phase does not add damage, repair, persistent currency, or new flight-end rules. Results are temporary and use the existing final-panel artwork.
+
 ## Intended loop (proposal)
 
 The following loop reflects the project vision but is not yet a finalized specification:
